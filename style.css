@@ -4,113 +4,100 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background: linear-gradient(135deg, #2a0845); /* Gradiente de fundo */
-    color: #fff;  /* texto branco para constrastar com o fundo */
-    margin: 0; 
-    overflow: hidden; /* remove barras de rolagem */
-
+    background: linear-gradient(135deg, #2a0845, #6a0572);
+    color: #fff;
+    margin: 0;
+    overflow: hidden;
 }
 
 .container {
     text-align: center;
-    background-color: rgb(152, 27, 190);/* fundo semi-transparente */
+    background-color: rgba(152, 27, 190, 0.9);
     padding: 40px;
     border-radius: 15px;
-    box-shadow: 0 0 20px rgba(0,0,0,0,3); /* sombra mais pronunciada */
-    backdrop-filter: blur(10px); /* efeito de vidro frosco */
-    border: 1px solid rgba(255, 255, 255, 0.2); /* borda sutil */
-
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 h1 {
     font-size: 3em;
     margin-bottom: 20px;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5) /* sombra no titulo */
-
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 #gameboard {
     display: grid;
-    grid-template-columns: repeat(3,120px);/* aumenta o tamnho das cedulas */
-    grid-gap: 15px; /* aumenta o espaçamento entre as celulas */
+    grid-template-columns: repeat(3, 120px);
+    grid-gap: 15px;
     margin-bottom: 30px;
-
 }
 
 .cell {
     width: 120px;
     height: 120px;
-    background-color: rgba(0, 228, 236, 0.062); /* celulas semi-trasnparentes */
+    background-color: rgba(0, 228, 236, 0.062);
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 3em; /* aumenta o tamando do X E O */
+    font-size: 3em;
     cursor: pointer;
     border-radius: 10px;
-    transition: background-color 0.3s ease; /* transoção suave */
-    color: #b48503c4; /* cor do X e O */
-    border: none; /*remove a borda padrão */
-
-
+    transition: background-color 0.3s ease;
+    color: #b48503c4;
+    border: none;
 }
 
 .cell:hover {
-    background-color: rgba(255, 255, 255, 0.3); /* efeito de hover */
-
+    background-color: rgba(255, 255, 255, 0.3);
 }
 
 #status {
     font-size: 1.5em;
     margin-bottom: 20px;
     font-weight: bold;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); /*sombra no status */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 #restartBtn {
     padding: 15px 30px;
     font-size: 1.2em;
-    background-color: #007bff; /* azul vibrante */
+    background-color: #007bff;
     color: white;
     border: none;
     cursor: pointer;
-    transition: background-color 0.3s ease; /* transição suave */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* sombra sutil */
-    
+    transition: background-color 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
 }
 
 #restartBtn:hover {
-    background-color: #0056b3; /* azul mais escuro no hover */
-
+    background-color: #0056b3;
 }
 
 h2 {
-    font-size:2em;
-    margin-top:30px;
+    font-size: 2em;
+    margin-top: 30px;
     margin-bottom: 15px;
-    text-shadow: 1px 1px 2px rgb(255, 255, 255); /* sombra no titulo do ranking */
-
+    text-shadow: 1px 1px 2px rgb(255, 255, 255);
 }
 
 #rankingList {
     padding: 0;
     list-style-type: none;
-
 }
 
 #rankingList li {
     margin-bottom: 8px;
     font-size: 1.1em;
-    color: #add; /* cor mais clara para os itens do ranking */
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5); /* sombra nos itens do ranking */
-
+    color: #add;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 .cell.played {
-    opacity: 0,8;
-
+    opacity: 0.8;
 }
 
 .cell.disabled {
     cursor: not-allowed;
-    opacity: 0,5;
+    opacity: 0.5;
 }
