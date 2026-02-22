@@ -4,26 +4,35 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background: linear-gradient(135deg, #2a0845, #6a0572);
+    background: linear-gradient(135deg, #2a0845, #6a0572, #a4508b);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
     color: #fff;
     margin: 0;
     overflow: hidden;
 }
 
+/* animação do fundo */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
 .container {
     text-align: center;
-    background-color: rgba(152, 27, 190, 0.9);
+    background: rgba(255, 255, 255, 0.08);
     padding: 40px;
-    border-radius: 15px;
-    box-shadow: 0 0 20px rgba(0,0,0,0.3);
-    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.4);
+    backdrop-filter: blur(15px);
     border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 h1 {
     font-size: 3em;
     margin-bottom: 20px;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 0 15px rgba(255,255,255,0.5);
 }
 
 #gameboard {
@@ -36,49 +45,57 @@ h1 {
 .cell {
     width: 120px;
     height: 120px;
-    background-color: rgba(0, 228, 236, 0.062);
+    background: rgba(255, 255, 255, 0.08);
     display: flex;
     justify-content: center;
     align-items: center;
     font-size: 3em;
     cursor: pointer;
-    border-radius: 10px;
-    transition: background-color 0.3s ease;
-    color: #b48503c4;
-    border: none;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    color: #ffd700;
+    border: 1px solid rgba(255,255,255,0.2);
 }
 
 .cell:hover {
-    background-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255,255,255,0.5);
 }
 
 #status {
     font-size: 1.5em;
     margin-bottom: 20px;
     font-weight: bold;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 0 10px rgba(255,255,255,0.6);
 }
 
 #restartBtn {
     padding: 15px 30px;
     font-size: 1.2em;
-    background-color: #007bff;
+    background: linear-gradient(45deg, #007bff, #00c6ff);
     color: white;
     border: none;
+    border-radius: 10px;
     cursor: pointer;
-    transition: background-color 0.3s ease;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 #restartBtn:hover {
-    background-color: #0056b3;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+#restartBtn:active {
+    transform: scale(0.95);
 }
 
 h2 {
     font-size: 2em;
     margin-top: 30px;
     margin-bottom: 15px;
-    text-shadow: 1px 1px 2px rgb(255, 255, 255);
+    text-shadow: 0 0 10px rgba(255,255,255,0.6);
 }
 
 #rankingList {
@@ -89,8 +106,13 @@ h2 {
 #rankingList li {
     margin-bottom: 8px;
     font-size: 1.1em;
-    color: #add;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    padding: 5px;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+#rankingList li:hover {
+    background: rgba(255,255,255,0.1);
 }
 
 .cell.played {
